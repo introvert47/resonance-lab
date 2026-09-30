@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Resonance Lab - Frequency & Binaural Beats Synthesizer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070d;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-mono-num {
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        /* Glassmorphism styling */
+        .glass-panel {
+            background: rgba(13, 17, 28, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-button.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.35));
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            color: #ffffff;
+        }
+
+        /* Custom glow effects */
+        .glow-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            height: 6px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #a855f7;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+            transition: all 0.15s ease;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #c084fc;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 7, 13, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Pulse glow animation */
+        @keyframes pulseAudio {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .pulse-audio {
+            animation: pulseAudio 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#05070d] text-slate-100 flex flex-col relative overflow-x-hidden selection:bg-purple-500/30">
+
+    <!-- Top Header Bar -->
+    <header class="w-full border-b border-white/5 bg-[#05070d]/80 backdrop-blur-md sticky top-0 z-40 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-wave-square text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-lg md:text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-purple-300">
+                    Resonance Lab
+                </h1>
+                <p class="text-[11px] text-slate-400 font-medium tracking-wide">Interactive Frequency & Binaural Synthesizer</p>
+            </div>
+        </div>
+
+        <!-- Master Power & Volume Controls -->
+        <div class="flex items-center space-x-3">
+            <!-- Master Power Button -->
+            <button id="masterPowerBtn" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-2">
+                <i id="powerIcon" class="fa-solid fa-power-off text-sm"></i>
+                <span id="powerText">Activate Sound</span>
+            </button>
+
+            <!-- Master Volume Knob/Slider -->
+            <div class="hidden sm:flex items-center space-x-2 glass-panel px-3.5 py-1.5 rounded-2xl">
+                <i id="masterVolIcon" class="fa-solid fa-volume-high text-xs text-slate-400"></i>
+                <input id="masterVolSlider" type="range" min="0" max="100" value="75" class="w-20 md:w-28 accent-indigo-400 cursor-pointer">
+                <span id="masterVolValue" class="text-xs font-mono-num text-slate-300 w-8 text-right">75%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid Dashboard -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left / Top Column: Visualizer & Theremin Field (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col space-y-6">
+            
+            <!-- Real-time Audio Visualizer & Interactive Theremin Field -->
+            <div class="glass-panel rounded-3xl p-5 relative overflow-hidden flex flex-col flex-1 min-h-[380px]">
+                <div class="flex items-center justify-between mb-3 z-10">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Interactive Theremin & Oscilloscope</h2>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="toggleThereminModeBtn" class="glass-button px-3 py-1 rounded-xl text-xs text-slate-300 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-hand-pointer text-cyan-400 text-xs"></i>
+                            <span id="thereminStatusText">Theremin: Off</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Wrapper -->
+                <div class="relative flex-1 w-full h-full min-h-[280px] rounded-2xl overflow-hidden bg-[#020408] border border-white/5 cursor-crosshair group">
+                    <canvas id="visualizerCanvas" class="w-full h-full absolute inset-0"></canvas>
+
+                    <!-- Theremin Overlay Hint -->
+                    <div id="thereminHint" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center p-6 bg-black/40 backdrop-blur-[2px] transition-opacity duration-300">
+                        <div class="w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-3 pulse-audio">
+                            <i class="fa-solid fa-[#00ffff] fa-hand text-lg"></i>
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium">Click "Activate Sound" & Toggle Theremin</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Move cursor/touch across field: <br><strong class="text-cyan-300">X = Frequency (Hz)</strong> | <strong class="text-purple-300">Y = Filter Cutoff</strong></p>
+                    </div>
+
+                    <!-- Live Frequency & Stereo Balance Display Overlay -->
+                    <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end pointer-events-none z-10">
+                        <div class="glass-panel px-3 py-1.5 rounded-xl text-xs font-mono-num text-cyan-300 flex items-center space-x-2">
+                            <i class="fa-solid fa-bolt text-[10px]"></i>
+                            <span id="canvasHzReadout">Carrier: 432.00 Hz</span>
+                        </div>
+                        <div class="glass-panel px-3 py-1.5 rounded-xl text-xs font-mono-num text-purple-300 flex items-center space-x-2">
+                            <i class="fa-solid fa-[#a855f7] fa-sliders text-[10px]"></i>
+                            <span id="canvasBeatReadout">Binaural: 10.0 Hz (Alpha)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solfeggio & Calming Frequency Presets -->
+            <div class="glass-panel rounded-3xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-drum-steelpan text-purple-400"></i> Solfeggio & Sacred Presets
+                    </h2>
+                    <span class="text-[11px] text-slate-400">Click to instantly load</span>
+                </div>
+
+                <div class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                    <button data-hz="174" data-title="Grounding & Anesthetic" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">174 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Grounding</span>
+                    </button>
+                    <button data-hz="396" data-title="Liberating Guilt & Fear" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">396 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Liberation</span>
+                    </button>
+                    <button data-hz="432" data-title="Universal Natural Harmony" class="preset-hz-btn glass-button active p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-cyan-300 font-mono-num">432 Hz</span>
+                        <span class="text-[10px] text-cyan-400/80 truncate w-full mt-0.5">Harmony</span>
+                    </button>
+                    <button data-hz="528" data-title="Miracle Tone & Transformation" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">528 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Miracle</span>
+                    </button>
+                    <button data-hz="639" data-title="Harmonizing Relationships" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">639 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Connection</span>
+                    </button>
+                    <button data-hz="741" data-title="Awakening Intuition & Cleansing" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">741 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Awakening</span>
+                    </button>
+                    <button data-hz="852" data-title="Spiritual Order & Higher Self" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">852 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Intuition</span>
+                    </button>
+                    <button data-hz="963" data-title="Crown Chakra & Pure Cosmic Light" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">963 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Crown Light</span>
+                    </button>
+                    <button data-hz="40" data-title="Gamma Wave Focus & Sub-Bass" class="preset-hz-btn glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold text-slate-100 font-mono-num">40 Hz</span>
+                        <span class="text-[10px] text-slate-400 truncate w-full mt-0.5">Sub Gamma</span>
+                    </button>
+                    <button data-hz="528" data-title="Custom Hz Tone" id="customHzTrigger" class="glass-button p-2.5 rounded-2xl flex flex-col items-center justify-center text-center hover:border-purple-400/50">
+                        <span class="text-xs font-bold text-purple-300"><i class="fa-solid fa-sliders text-xs"></i> Custom</span>
+                        <span class="text-[10px] text-purple-400/70 truncate w-full mt-0.5">Fine Tune</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Fine Frequency Controls & Binaural Engine (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col space-y-6">
+
+            <!-- Primary Oscillator Control Card -->
+            <div class="glass-panel rounded-3xl p-5 space-y-5">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-cyan-400"></i> Primary Carrier Tone
+                    </h2>
+                    <span id="waveformBadge" class="text-[11px] font-mono-num px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                        SINE WAVE
+                    </span>
+                </div>
+
+                <!-- Frequency Slider & Fine Adjustment -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-baseline">
+                        <label class="text-xs text-slate-400">Carrier Frequency</label>
+                        <div class="flex items-baseline space-x-1 font-mono-num">
+                            <span id="carrierHzVal" class="text-2xl font-bold text-cyan-300">432.0</span>
+                            <span class="text-xs text-slate-500">Hz</span>
+                        </div>
+                    </div>
+                    <input id="carrierSlider" type="range" min="20" max="1200" step="0.5" value="432" class="w-full accent-cyan-400 cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono-num">
+                        <span>20 Hz</span>
+                        <span>432 Hz</span>
+                        <span>1200 Hz</span>
+                    </div>
+                </div>
+
+                <!-- Waveform Type Selector Buttons -->
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block">Waveform Timber</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button data-type="sine" class="wave-type-btn glass-button active py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-wave-square text-[11px]"></i> Sine
+                        </button>
+                        <button data-type="triangle" class="wave-type-btn glass-button py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-mountain text-[11px]"></i> Tri
+                        </button>
+                        <button data-type="sawtooth" class="wave-type-btn glass-button py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-[11px]"></i> Saw
+                        </button>
+                        <button data-type="square" class="wave-type-btn glass-button py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-square text-[11px]"></i> Sq
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Binaural Beat Engine Card -->
+            <div class="glass-panel rounded-3xl p-5 space-y-5 border-l-4 border-l-purple-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-headphones text-purple-400"></i> Stereo Binaural Engine
+                        </h2>
+                        <p class="text-[11px] text-slate-400">Requires headphones for binaural entrainment</p>
+                    </div>
+                    
+                    <!-- Toggle Switch for Binaural Mode -->
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="binauralToggle" class="sr-only peer" checked>
+                        <div class="w-10 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                    </label>
+                </div>
+
+                <!-- Brainwave State Presets (Delta, Theta, Alpha, Beta, Gamma) -->
+                <div>
+                    <label class="text-xs text-slate-400 mb-2 block">Target Brainwave State</label>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button data-beat="2.5" data-state="Delta" class="brainwave-btn glass-button p-2 rounded-xl text-center">
+                            <span class="block text-xs font-bold text-slate-200 font-mono-num">Delta</span>
+                            <span class="text-[9px] text-slate-400">2.5 Hz</span>
+                        </button>
+                        <button data-beat="6.0" data-state="Theta" class="brainwave-btn glass-button p-2 rounded-xl text-center">
+                            <span class="block text-xs font-bold text-slate-200 font-mono-num">Theta</span>
+                            <span class="text-[9px] text-slate-400">6 Hz</span>
+                        </button>
+                        <button data-beat="10.0" data-state="Alpha" class="brainwave-btn glass-button active p-2 rounded-xl text-center">
+                            <span class="block text-xs font-bold text-purple-300 font-mono-num">Alpha</span>
+                            <span class="text-[9px] text-purple-300/80">10 Hz</span>
+                        </button>
+                        <button data-beat="18.0" data-state="Beta" class="brainwave-btn glass-button p-2 rounded-xl text-center">
+                            <span class="block text-xs font-bold text-slate-200 font-mono-num">Beta</span>
+                            <span class="text-[9px] text-slate-400">18 Hz</span>
+                        </button>
+                        <button data-beat="40.0" data-state="Gamma" class="brainwave-btn glass-button p-2 rounded-xl text-center">
+                            <span class="block text-xs font-bold text-slate-200 font-mono-num">Gamma</span>
+                            <span class="text-[9px] text-slate-400">40 Hz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fine Beat Frequency Slider -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-baseline">
+                        <label class="text-xs text-slate-400">Beat Difference Frequency</label>
+                        <div class="flex items-baseline space-x-1 font-mono-num">
+                            <span id="beatHzVal" class="text-xl font-bold text-purple-300">10.0</span>
+                            <span class="text-xs text-purple-400">Hz Beat</span>
+                        </div>
+                    </div>
+                    <input id="beatSlider" type="range" min="0.5" max="50" step="0.5" value="10" class="w-full accent-purple-500 cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-slate-500 font-mono-num">
+                        <span>0.5 Hz (Deep)</span>
+                        <span>10 Hz (Alpha)</span>
+                        <span>50 Hz (High)</span>
+                    </div>
+                </div>
+
+                <!-- Left & Right Channel Hz Readouts -->
+                <div class="grid grid-cols-2 gap-3 pt-1 border-t border-white/5">
+                    <div class="glass-card p-2.5 rounded-2xl flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            <span class="text-xs text-slate-400">Left Ear:</span>
+                        </div>
+                        <span id="leftHzVal" class="text-xs font-mono-num font-bold text-cyan-300">427.0 Hz</span>
+                    </div>
+                    <div class="glass-card p-2.5 rounded-2xl flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                            <span class="text-xs text-slate-400">Right Ear:</span>
+                        </div>
+                        <span id="rightHzVal" class="text-xs font-mono-num font-bold text-purple-300">437.0 Hz</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ambient Drone & Noise Overlay Card -->
+            <div class="glass-panel rounded-3xl p-5 space-y-4">
+                <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-moon text-indigo-400"></i> Harmonic Ambient Textures
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Warm Harmonic Pad Drone -->
+                    <div class="glass-card p-3 rounded-2xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-music text-indigo-400 text-xs"></i> 5th & Octave Drone
+                            </span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="droneToggle" class="sr-only peer">
+                                <div class="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-indigo-500"></div>
+                            </label>
+                        </div>
+                        <input id="droneVolSlider" type="range" min="0" max="100" value="30" class="w-full accent-indigo-400 cursor-pointer h-1">
+                    </div>
+
+                    <!-- Soft Rain Pink Noise -->
+                    <div class="glass-card p-3 rounded-2xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-rain text-cyan-400 text-xs"></i> Pink Rain Noise
+                            </span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="noiseToggle" class="sr-only peer">
+                                <div class="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-cyan-500"></div>
+                            </label>
+                        </div>
+                        <input id="noiseVolSlider" type="range" min="0" max="100" value="20" class="w-full accent-cyan-400 cursor-pointer h-1">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /**
+         * Web Audio API Engine
+         * Built for clean frequency generation without pops/clicks using Gain Node linear ramps.
+         */
+        class AudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.analyser = null;
+                this.isPowered = false;
+
+                // Primary Carrier & Binaural Nodes
+                this.oscLeft = null;
+                this.oscRight = null;
+                this.pannerLeft = null;
+                this.pannerRight = null;
+                this.carrierGain = null;
+
+                // Theremin Filter Node
+                this.filterNode = null;
+
+                // Ambient Drone Nodes
+                this.droneOsc1 = null;
+                this.droneOsc2 = null;
+                this.droneGain = null;
+
+                // Pink Noise Nodes
+                this.noiseNode = null;
+                this.noiseGain = null;
+
+                // Audio State Parameters
+                this.carrierHz = 432;
+                this.beatHz = 10.0;
+                this.binauralEnabled = true;
+                this.waveform = 'sine';
+                this.masterVolume = 0.75;
+                this.droneVolume = 0.3;
+                this.noiseVolume = 0.2;
+                this.thereminActive = false;
+                this.filterCutoffHz = 2000;
+            }
+
+            init() {
+                if (this.ctx) return;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioContext();
+
+                // Master Gain Node
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.setValueAtTime(0, this.ctx.currentTime);
+
+                // Master Analyser Node for Visualization
+                this.analyser = this.ctx.createAnalyser();
+                this.analyser.fftSize = 1024;
+                this.analyser.smoothingTimeConstant = 0.85;
+
+                // Lowpass Biquad Filter (Controlled by Theremin Y-axis or default cutoff)
+                this.filterNode = this.ctx.createBiquadFilter();
+                this.filterNode.type = 'lowpass';
+                this.filterNode.frequency.setValueAtTime(this.filterCutoffHz, this.ctx.currentTime);
+
+                // Audio Node Graph Wiring
+                this.filterNode.connect(this.masterGain);
+                this.masterGain.connect(this.analyser);
+                this.analyser.connect(this.ctx.destination);
+
+                this.setupPrimaryOscillators();
+            }
+
+            setupPrimaryOscillators() {
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+
+                // Gain container for carrier oscillators
+                this.carrierGain = this.ctx.createGain();
+                this.carrierGain.gain.setValueAtTime(0.6, now);
+
+                // Left Channel Panning Node
+                this.pannerLeft = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+                if (this.pannerLeft) this.pannerLeft.pan.setValueAtTime(-1, now);
+
+                // Right Channel Panning Node
+                this.pannerRight = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+                if (this.pannerRight) this.pannerRight.pan.setValueAtTime(1, now);
+
+                // Oscillators
+                this.oscLeft = this.ctx.createOscillator();
+                this.oscRight = this.ctx.createOscillator();
+
+                this.oscLeft.type = this.waveform;
+                this.oscRight.type = this.waveform;
+
+                this.updateFrequencies();
+
+                // Route through stereo panners if available
+                if (this.pannerLeft && this.pannerRight) {
+                    this.oscLeft.connect(this.pannerLeft);
+                    this.pannerLeft.connect(this.carrierGain);
+
+                    this.oscRight.connect(this.pannerRight);
+                    this.pannerRight.connect(this.carrierGain);
+                } else {
+                    this.oscLeft.connect(this.carrierGain);
+                    this.oscRight.connect(this.carrierGain);
+                }
+
+                this.carrierGain.connect(this.filterNode);
+
+                this.oscLeft.start();
+                this.oscRight.start();
+            }
+
+            updateFrequencies() {
+                if (!this.ctx || !this.oscLeft || !this.oscRight) return;
+
+                const now = this.ctx.currentTime;
+                let freqL, freqR;
+
+                if (this.binauralEnabled) {
+                    freqL = this.carrierHz - (this.beatHz / 2);
+                    freqR = this.carrierHz + (this.beatHz / 2);
+                } else {
+                    freqL = this.carrierHz;
+                    freqR = this.carrierHz;
+                }
+
+                this.oscLeft.frequency.setTargetAtTime(Math.max(10, freqL), now, 0.03);
+                this.oscRight.frequency.setTargetAtTime(Math.max(10, freqR), now, 0.03);
+            }
+
+            setWaveform(type) {
+                this.waveform = type;
+                if (this.oscLeft) this.oscLeft.type = type;
+                if (this.oscRight) this.oscRight.type = type;
+            }
+
+            setMasterVolume(val) {
+                this.masterVolume = val;
+                if (this.masterGain && this.isPowered) {
+                    this.masterGain.gain.setTargetAtTime(val, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            setFilterCutoff(hz) {
+                this.filterCutoffHz = hz;
+                if (this.filterNode && this.ctx) {
+                    this.filterNode.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            togglePower(turnOn) {
+                if (turnOn) {
+                    this.init();
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                    this.masterGain.gain.linearRampToValueAtTime(this.masterVolume, this.ctx.currentTime + 0.1);
+                    this.isPowered = true;
+                } else {
+                    if (this.masterGain && this.ctx) {
+                        this.masterGain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.1);
+                    }
+                    this.isPowered = false;
+                }
+            }
+
+            // Toggle Drone Harmonic Pad (5th & Octave layers)
+            toggleDrone(enable) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                if (enable) {
+                    if (this.droneGain) return; // Already on
+
+                    this.droneGain = this.ctx.createGain();
+                    this.droneGain.gain.setValueAtTime(0, now);
+                    this.droneGain.gain.linearRampToValueAtTime(this.droneVolume * 0.3, now + 2);
+
+                    this.droneOsc1 = this.ctx.createOscillator();
+                    this.droneOsc2 = this.ctx.createOscillator();
+
+                    this.droneOsc1.type = 'sine';
+                    this.droneOsc2.type = 'sine';
+
+                    // Drone pitches: 5th harmonic and octave below
+                    this.droneOsc1.frequency.setValueAtTime(this.carrierHz * 1.5, now); // Perfect 5th
+                    this.droneOsc2.frequency.setValueAtTime(this.carrierHz * 0.5, now); // Sub octave
+
+                    this.droneOsc1.connect(this.droneGain);
+                    this.droneOsc2.connect(this.droneGain);
+                    this.droneGain.connect(this.filterNode);
+
+                    this.droneOsc1.start();
+                    this.droneOsc2.start();
+                } else {
+                    if (this.droneGain) {
+                        this.droneGain.gain.linearRampToValueAtTime(0, now + 1);
+                        setTimeout(() => {
+                            if (this.droneOsc1) { this.droneOsc1.stop(); this.droneOsc1 = null; }
+                            if (this.droneOsc2) { this.droneOsc2.stop(); this.droneOsc2 = null; }
+                            this.droneGain = null;
+                        }, 1100);
+                    }
+                }
+            }
+
+            updateDroneVolume(val) {
+                this.droneVolume = val;
+                if (this.droneGain && this.ctx) {
+                    this.droneGain.gain.setTargetAtTime(val * 0.3, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            // Toggle Soft Pink Noise Buffer (Rain sound)
+            toggleNoise(enable) {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+
+                if (enable) {
+                    if (this.noiseNode) return;
+
+                    const bufferSize = this.ctx.sampleRate * 2;
+                    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const output = noiseBuffer.getChannelData(0);
+
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        let white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+                        output[i] *= 0.04; 
+                        b6 = white * 0.115926;
+                    }
+
+                    this.noiseNode = this.ctx.createBufferSource();
+                    this.noiseNode.buffer = noiseBuffer;
+                    this.noiseNode.loop = true;
+
+                    this.noiseGain = this.ctx.createGain();
+                    this.noiseGain.gain.setValueAtTime(0, now);
+                    this.noiseGain.gain.linearRampToValueAtTime(this.noiseVolume * 0.25, now + 1.5);
+
+                    this.noiseNode.connect(this.noiseGain);
+                    this.noiseGain.connect(this.masterGain);
+
+                    this.noiseNode.start();
+                } else {
+                    if (this.noiseGain) {
+                        this.noiseGain.gain.linearRampToValueAtTime(0, now + 1);
+                        setTimeout(() => {
+                            if (this.noiseNode) { this.noiseNode.stop(); this.noiseNode = null; }
+                            this.noiseGain = null;
+                        }, 1100);
+                    }
+                }
+            }
+
+            updateNoiseVolume(val) {
+                this.noiseVolume = val;
+                if (this.noiseGain && this.ctx) {
+                    this.noiseGain.gain.setTargetAtTime(val * 0.25, this.ctx.currentTime, 0.05);
+                }
+            }
+        }
+
+        const audio = new AudioEngine();
+
+        // Visualizer & Theremin Canvas Engine
+        const canvas = document.getElementById('visualizerCanvas');
+        const ctx = canvas.getContext('2d');
+        let cWidth, cHeight;
+
+        function resizeCanvas() {
+            if (!canvas.parentElement) return;
+            cWidth = canvas.width = canvas.parentElement.clientWidth;
+            cHeight = canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Canvas Particles
+        const particles = Array.from({ length: 35 }, () => ({
+            x: Math.random() * (cWidth || 600),
+            y: Math.random() * (cHeight || 300),
+            radius: Math.random() * 2 + 1,
+            speedX: (Math.random() - 0.5) * 0.5,
+            speedY: (Math.random() - 0.5) * 0.5,
+            alpha: Math.random() * 0.5 + 0.2
+        }));
+
+        // Render Canvas Oscilloscope & Particles
+        function renderVisualizer() {
+            ctx.fillStyle = '#020408';
+            ctx.fillRect(0, 0, cWidth, cHeight);
+
+            // Draw Floating Particles
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0) p.x = cWidth;
+                if (p.x > cWidth) p.x = 0;
+                if (p.y < 0) p.y = cHeight;
+                if (p.y > cHeight) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#a855f7';
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1.0;
+
+            // Draw Real-time Audio Waveform if active
+            if (audio.analyser && audio.isPowered) {
+                const bufferLength = audio.analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+                audio.analyser.getByteTimeDomainData(dataArray);
+
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#06b6d4';
+                ctx.shadowColor = '#06b6d4';
+                ctx.shadowBlur = 12;
+
+                ctx.beginPath();
+                const sliceWidth = cWidth / bufferLength;
+                let x = 0;
+
+                for (let i = 0; i < bufferLength; i++) {
+                    const v = dataArray[i] / 128.0;
+                    const y = (v * cHeight) / 2;
+
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+
+                    x += sliceWidth;
+                }
+
+                ctx.lineTo(cWidth, cHeight / 2);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            } else {
+                // Static Resting Line
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.beginPath();
+                ctx.moveTo(0, cHeight / 2);
+                ctx.lineTo(cWidth, cHeight / 2);
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(renderVisualizer);
+        }
+
+        renderVisualizer();
+
+        // UI Control Binding Logic
+        const masterPowerBtn = document.getElementById('masterPowerBtn');
+        const powerIcon = document.getElementById('powerIcon');
+        const powerText = document.getElementById('powerText');
+        const thereminHint = document.getElementById('thereminHint');
+
+        // Master Power Switch
+        masterPowerBtn.addEventListener('click', () => {
+            const turningOn = !audio.isPowered;
+            audio.togglePower(turningOn);
+
+            if (turningOn) {
+                masterPowerBtn.className = "px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-lg shadow-rose-600/30 flex items-center space-x-2";
+                powerIcon.className = "fa-solid fa-power-off text-sm text-white";
+                powerText.textContent = "Stop Sound";
+                thereminHint.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                masterPowerBtn.className = "px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-2";
+                powerIcon.className = "fa-solid fa-power-off text-sm";
+                powerText.textContent = "Activate Sound";
+                thereminHint.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // Master Volume Slider
+        const masterVolSlider = document.getElementById('masterVolSlider');
+        const masterVolValue = document.getElementById('masterVolValue');
+
+        masterVolSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            masterVolValue.textContent = `${val}%`;
+            audio.setMasterVolume(val / 100);
+        });
+
+        // Carrier Frequency Controls
+        const carrierSlider = document.getElementById('carrierSlider');
+        const carrierHzVal = document.getElementById('carrierHzVal');
+        const canvasHzReadout = document.getElementById('canvasHzReadout');
+        const leftHzVal = document.getElementById('leftHzVal');
+        const rightHzVal = document.getElementById('rightHzVal');
+
+        function updateHzDisplay() {
+            carrierHzVal.textContent = parseFloat(audio.carrierHz).toFixed(1);
+            canvasHzReadout.textContent = `Carrier: ${parseFloat(audio.carrierHz).toFixed(1)} Hz`;
+
+            let freqL = audio.binauralEnabled ? audio.carrierHz - (audio.beatHz / 2) : audio.carrierHz;
+            let freqR = audio.binauralEnabled ? audio.carrierHz + (audio.beatHz / 2) : audio.carrierHz;
+
+            leftHzVal.textContent = `${freqL.toFixed(1)} Hz`;
+            rightHzVal.textContent = `${freqR.toFixed(1)} Hz`;
+        }
+
+        carrierSlider.addEventListener('input', (e) => {
+            audio.carrierHz = parseFloat(e.target.value);
+            audio.updateFrequencies();
+            updateHzDisplay();
+        });
+
+        // Waveform Selector
+        document.querySelectorAll('.wave-type-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.wave-type-btn').forEach(b => b.classList.remove('active'));
+                const target = e.currentTarget;
+                target.classList.add('active');
+                const type = target.dataset.type;
+                audio.setWaveform(type);
+                document.getElementById('waveformBadge').textContent = `${type.toUpperCase()} WAVE`;
+            });
+        });
+
+        // Solfeggio Preset Buttons
+        document.querySelectorAll('.preset-hz-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.preset-hz-btn').forEach(b => b.classList.remove('active'));
+                const target = e.currentTarget;
+                target.classList.add('active');
+
+                const hz = parseFloat(target.dataset.hz);
+                audio.carrierHz = hz;
+                carrierSlider.value = hz;
+                audio.updateFrequencies();
+                updateHzDisplay();
+
+                if (!audio.isPowered) {
+                    masterPowerBtn.click();
+                }
+            });
+        });
+
+        // Binaural Beat Engine Controls
+        const binauralToggle = document.getElementById('binauralToggle');
+        const beatSlider = document.getElementById('beatSlider');
+        const beatHzVal = document.getElementById('beatHzVal');
+        const canvasBeatReadout = document.getElementById('canvasBeatReadout');
+
+        binauralToggle.addEventListener('change', (e) => {
+            audio.binauralEnabled = e.target.checked;
+            audio.updateFrequencies();
+            updateHzDisplay();
+        });
+
+        beatSlider.addEventListener('input', (e) => {
+            const beat = parseFloat(e.target.value);
+            audio.beatHz = beat;
+            beatHzVal.textContent = beat.toFixed(1);
+            canvasBeatReadout.textContent = `Binaural: ${beat.toFixed(1)} Hz`;
+            audio.updateFrequencies();
+            updateHzDisplay();
+        });
+
+        // Brainwave State Buttons
+        document.querySelectorAll('.brainwave-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.brainwave-btn').forEach(b => b.classList.remove('active'));
+                const target = e.currentTarget;
+                target.classList.add('active');
+
+                const beat = parseFloat(target.dataset.beat);
+                const state = target.dataset.state;
+
+                audio.beatHz = beat;
+                beatSlider.value = beat;
+                beatHzVal.textContent = beat.toFixed(1);
+                canvasBeatReadout.textContent = `Binaural: ${beat.toFixed(1)} Hz (${state})`;
+
+                audio.updateFrequencies();
+                updateHzDisplay();
+            });
+        });
+
+        // Ambient Drone & Noise Controls
+        document.getElementById('droneToggle').addEventListener('change', (e) => {
+            audio.toggleDrone(e.target.checked);
+        });
+
+        document.getElementById('droneVolSlider').addEventListener('input', (e) => {
+            audio.updateDroneVolume(parseInt(e.target.value) / 100);
+        });
+
+        document.getElementById('noiseToggle').addEventListener('change', (e) => {
+            audio.toggleNoise(e.target.checked);
+        });
+
+        document.getElementById('noiseVolSlider').addEventListener('input', (e) => {
+            audio.updateNoiseVolume(parseInt(e.target.value) / 100);
+        });
+
+        // Interactive Theremin Canvas Field Listener
+        const toggleThereminBtn = document.getElementById('toggleThereminModeBtn');
+        const thereminStatusText = document.getElementById('thereminStatusText');
+
+        toggleThereminBtn.addEventListener('click', () => {
+            audio.thereminActive = !audio.thereminActive;
+            if (audio.thereminActive) {
+                toggleThereminBtn.classList.add('active');
+                thereminStatusText.textContent = "Theremin: ON";
+                if (!audio.isPowered) masterPowerBtn.click();
+            } else {
+                toggleThereminBtn.classList.remove('active');
+                thereminStatusText.textContent = "Theremin: Off";
+                audio.setFilterCutoff(2000); // reset filter
+            }
+        });
+
+        function handleThereminPointer(e) {
+            if (!audio.thereminActive) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+            const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+
+            if (x < 0 || x > rect.width || y < 0 || y > rect.height) return;
+
+            // Map X to Frequency (50 Hz to 1000 Hz)
+            const normX = Math.max(0, Math.min(1, x / rect.width));
+            const hz = 50 + Math.pow(normX, 2) * 950;
+            audio.carrierHz = hz;
+            carrierSlider.value = hz;
+
+            // Map Y to Filter Cutoff (100 Hz to 5000 Hz)
+            const normY = Math.max(0, Math.min(1, 1 - (y / rect.height)));
+            const cutoff = 100 + Math.pow(normY, 2) * 4900;
+            audio.setFilterCutoff(cutoff);
+
+            audio.updateFrequencies();
+            updateHzDisplay();
+        }
+
+        canvas.addEventListener('mousemove', handleThereminPointer);
+        canvas.addEventListener('touchmove', handleThereminPointer, { passive: true });
+    </script>
+</body>
+</html>
