@@ -2,56 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resonance Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Resonance Lab | Frequency and binaural beat generator</title>
+<meta name="description" content="A free in-browser tone generator: binaural beats, solfeggio tones, a theremin, noise and drones, with a live oscilloscope.">
+<meta name="theme-color" content="#eef1ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1716" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resonance Lab">
+<meta property="og:description" content="Binaural beats, solfeggio tones, a theremin and a live oscilloscope, all in your browser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230f1716%22/%3E%3Cg fill=%22none%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M96 256.0 L100 239.7 L104 223.9 L108 208.8 L112 194.9 L116 182.5 L120 171.9 L124 163.3 L128 157.1 L132 153.3 L136 152.0 L140 153.3 L144 157.1 L148 163.3 L152 171.9 L156 182.5 L160 194.9 L164 208.8 L168 223.9 L172 239.7 L176 256.0 L180 272.3 L184 288.1 L188 303.2 L192 317.1 L196 329.5 L200 340.1 L204 348.7 L208 354.9 L212 358.7 L216 360.0 L220 358.7 L224 354.9 L228 348.7 L232 340.1 L236 329.5 L240 317.1 L244 303.2 L248 288.1 L252 272.3 L256 256.0 L260 239.7 L264 223.9 L268 208.8 L272 194.9 L276 182.5 L280 171.9 L284 163.3 L288 157.1 L292 153.3 L296 152.0 L300 153.3 L304 157.1 L308 163.3 L312 171.9 L316 182.5 L320 194.9 L324 208.8 L328 223.9 L332 239.7 L336 256.0 L340 272.3 L344 288.1 L348 303.2 L352 317.1 L356 329.5 L360 340.1 L364 348.7 L368 354.9 L372 358.7 L376 360.0 L380 358.7 L384 354.9 L388 348.7 L392 340.1 L396 329.5 L400 317.1 L404 303.2 L408 288.1 L412 272.3 L416 256.0%22 stroke=%22%23f0a944%22/%3E%3Cpath d=%22M96 256.0 L100 237.7 L104 220.0 L108 203.4 L112 188.5 L116 175.6 L120 165.3 L124 157.7 L128 153.3 L132 152.0 L136 154.0 L140 159.2 L144 167.3 L148 178.3 L152 191.6 L156 207.0 L160 223.9 L164 241.8 L168 260.1 L172 278.3 L176 295.8 L180 312.1 L184 326.6 L188 338.9 L192 348.7 L196 355.5 L200 359.3 L204 359.8 L208 357.1 L212 351.3 L216 342.5 L220 331.0 L224 317.1 L228 301.4 L232 284.2 L236 266.2 L240 247.8 L244 229.7 L248 212.5 L252 196.5 L256 182.5 L260 170.7 L264 161.6 L268 155.4 L272 152.3 L276 152.5 L280 155.9 L284 162.4 L288 171.9 L292 183.9 L296 198.2 L300 214.3 L304 231.7 L308 249.9 L312 268.2 L316 286.2 L320 303.2 L324 318.8 L328 332.4 L332 343.6 L336 352.1 L340 357.6 L344 359.9 L348 359.0 L352 354.9 L356 347.7 L360 337.7 L364 325.1 L368 310.3 L372 293.9 L376 276.3 L380 258.0 L384 239.7 L388 221.9 L392 205.2 L396 190.0 L400 176.9 L404 166.3 L408 158.4 L412 153.6 L416 152.0%22 stroke=%22%235fae9d%22 opacity=%22.88%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light dark;
   --bg:#eef1ef; --panel:#ffffff; --panel-2:#e4e9e5; --border:#d2d9d4;
   --fg:#16211f; --fg-dim:#5c6964; --accent:#b5720f; --accent-ink:#ffffff;
-  --accent2:#2f7d6c; --led:#2f8f52; --danger:#b64b3a;
+  --accent2:#2f7d6c; --accent2-ink:#ffffff; --led:#2f8f52; --danger:#b64b3a; --danger-ink:#ffffff;
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#0f1716; --panel:#172120; --panel-2:#1d2928; --border:#2b3836;
     --fg:#eef3f1; --fg-dim:#9fb0ab; --accent:#f0a944; --accent-ink:#1a1308;
-    --accent2:#5fae9d; --led:#52d17a; --danger:#e08a73; color-scheme:dark;
+    --accent2:#5fae9d; --accent2-ink:#0b1714; --led:#52d17a; --danger:#e08a73; --danger-ink:#2a0f08;
   }
 }
 *{box-sizing:border-box;}
+[hidden]{display:none!important;}
 html,body{margin:0;}
-body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;line-height:1.4;-webkit-tap-highlight-color:transparent;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px);}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
-.app{max-width:1120px;margin:0 auto;padding-block:18px 48px;}
+.app{max-width:1120px;margin:0 auto;padding-block:18px 28px;}
 h1,h2,h3{margin:0;font-family:'Manrope',sans-serif;}
 p{margin:0;}
+a{color:var(--accent2);}
 button{font:inherit;color:inherit;cursor:pointer;}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--panel-2);outline:none;}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--border);cursor:pointer;}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);cursor:pointer;}
-select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;outline:none;margin:8px 0;
+  background:linear-gradient(to right,var(--accent2) var(--fill,0%),var(--panel-2) var(--fill,0%));}
+input[type=range]:disabled{opacity:.4;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--border);cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);cursor:pointer;}
+select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;}
 
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;row-gap:10px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:18px;}
-.brand{display:flex;align-items:center;gap:10px;}
-.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led);}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{position:relative;display:block;width:40px;height:40px;flex-shrink:0;}
+.logo img{display:block;width:40px;height:40px;border-radius:11px;}
+.dot{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--fg-dim);border:2px solid var(--bg);transition:background .2s,box-shadow .2s;}
+.dot.live{background:var(--led);box-shadow:0 0 8px var(--led);}
 .brand h1{font-size:19px;font-weight:800;letter-spacing:-0.02em;}
 .brand p{font-size:11.5px;color:var(--fg-dim);margin-top:1px;}
 .transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;}
-.vol{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px 10px;}
-.vol input{width:84px;}
-.vol span{font-size:11px;color:var(--fg-dim);width:30px;}
+.vol{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:4px 10px;}
+.vol input{width:84px;margin:6px 0;}
+.vol span{font-size:11px;color:var(--fg-dim);width:34px;text-align:right;}
 #timerReadout{font-size:12px;color:var(--fg-dim);}
-.play-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:13px;letter-spacing:.02em;}
-.play-btn.on{background:var(--danger);}
+.play-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;padding:10px 18px;font-weight:700;font-size:13px;letter-spacing:.02em;min-height:42px;}
+.play-btn.on{background:var(--danger);color:var(--danger-ink);}
 .play-btn svg{width:14px;height:14px;fill:currentColor;}
 
 .layout{display:grid;grid-template-columns:1fr;gap:18px;}
 @media (min-width:860px){.layout{grid-template-columns:1.3fr 1fr;align-items:start;}}
 
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
-.tabs button{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--fg-dim);}
+.tabs button{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--fg-dim);min-height:36px;}
 .tabs button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
 .tab-note{font-size:12px;color:var(--fg-dim);margin:2px 0 12px;}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
@@ -69,30 +87,37 @@ select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid v
 .now h2{font-size:15px;}
 .now p{font-size:12px;color:var(--fg-dim);margin-top:4px;line-height:1.45;}
 .scope-wrap{position:relative;border-radius:12px;overflow:hidden;background:var(--panel-2);height:140px;}
-#scope{width:100%;height:100%;display:block;cursor:crosshair;}
+#scope{width:100%;height:100%;display:block;touch-action:none;}
+.thereminOn #scope{cursor:crosshair;}
 .scope-readout{position:absolute;left:10px;right:10px;bottom:9px;display:flex;justify-content:space-between;font-size:11px;pointer-events:none;}
-.scope-readout span{background:rgba(0,0,0,.28);color:#fff;padding:3px 7px;border-radius:7px;}
-.theremin-btn{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:5px 9px;font-size:11px;display:flex;align-items:center;gap:5px;}
+.scope-readout span{background:rgba(0,0,0,.4);color:#fff;padding:3px 7px;border-radius:7px;}
+.theremin-btn{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:6px 10px;font-size:11px;display:flex;align-items:center;gap:5px;min-height:30px;}
 .theremin-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
-.theremin-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.35);pointer-events:none;}
+.theremin-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.45);pointer-events:none;}
 
 .control{margin-top:4px;}
+.scope-wrap+.control{margin-top:14px;}
 .control+.control{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;}
-.control-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap;row-gap:6px;}
-.control-head label{font-size:12px;color:var(--fg-dim);font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:4px;}
+.control-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;row-gap:6px;}
+.control-head .lbl{font-size:12px;color:var(--fg-dim);font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:4px;}
 .control-head .val{font-size:14px;font-weight:700;margin-left:auto;}
-.tag{font-size:10px;font-weight:700;color:var(--accent-ink);background:var(--accent2);padding:1px 7px;border-radius:999px;}
-.ears{display:flex;gap:10px;margin-top:8px;font-size:11.5px;color:var(--fg-dim);}
+.tag{font-size:10px;font-weight:700;color:var(--accent2-ink);background:var(--accent2);padding:1px 7px;border-radius:999px;}
+.fine{font-size:11.5px;color:var(--fg-dim);margin-top:6px;line-height:1.45;}
+.ears{display:flex;gap:10px;margin-top:6px;font-size:11.5px;color:var(--fg-dim);flex-wrap:wrap;}
 .ears b{color:var(--fg);}
+.off .val,.off .ears{opacity:.45;}
 .wave-row,.seg{display:flex;gap:6px;flex-wrap:wrap;}
-.wave-row button,.seg button{flex:1 1 70px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:7px 4px;font-size:11.5px;font-weight:600;color:var(--fg-dim);}
-.wave-row button.active,.seg button.active{background:var(--accent2);border-color:var(--accent2);color:var(--accent-ink);}
-.switch{position:relative;display:inline-block;width:32px;height:19px;flex-shrink:0;}
-.switch input{opacity:0;width:0;height:0;}
-.switch span{position:absolute;inset:0;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;transition:.15s;}
-.switch span::before{content:"";position:absolute;width:13px;height:13px;left:2px;top:2px;background:var(--fg-dim);border-radius:50%;transition:.15s;}
+.wave-row button,.seg button{flex:1 1 70px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:8px 4px;font-size:11.5px;font-weight:600;color:var(--fg-dim);min-height:36px;}
+.wave-row button.active,.seg button.active{background:var(--accent2);border-color:var(--accent2);color:var(--accent2-ink);}
+.switch{position:relative;display:inline-block;width:36px;height:22px;flex-shrink:0;}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;}
+.switch span{position:absolute;inset:0;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;transition:.15s;pointer-events:none;}
+.switch span::before{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;background:var(--fg-dim);border-radius:50%;transition:.15s;}
 .switch input:checked+span{background:var(--accent2);border-color:var(--accent2);}
-.switch input:checked+span::before{transform:translateX(13px);background:#fff;}
+.switch input:checked+span::before{transform:translateX(14px);background:#fff;}
+.switch input:focus-visible+span{outline:2px solid var(--accent2);outline-offset:2px;}
+.foot{max-width:1120px;margin:0 auto;padding:16px 0 28px;border-top:1px solid var(--border);font-size:11.5px;color:var(--fg-dim);display:grid;gap:6px;line-height:1.5;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 </head>
@@ -101,8 +126,8 @@ select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid v
 <div class="app">
   <header class="bar">
     <div class="brand">
-      <span class="dot" id="statusDot"></span>
-      <div><h1>Resonance Lab</h1><p>Frequency & binaural beat generator</p></div>
+      <span class="logo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230f1716%22/%3E%3Cg fill=%22none%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M96 256.0 L100 239.7 L104 223.9 L108 208.8 L112 194.9 L116 182.5 L120 171.9 L124 163.3 L128 157.1 L132 153.3 L136 152.0 L140 153.3 L144 157.1 L148 163.3 L152 171.9 L156 182.5 L160 194.9 L164 208.8 L168 223.9 L172 239.7 L176 256.0 L180 272.3 L184 288.1 L188 303.2 L192 317.1 L196 329.5 L200 340.1 L204 348.7 L208 354.9 L212 358.7 L216 360.0 L220 358.7 L224 354.9 L228 348.7 L232 340.1 L236 329.5 L240 317.1 L244 303.2 L248 288.1 L252 272.3 L256 256.0 L260 239.7 L264 223.9 L268 208.8 L272 194.9 L276 182.5 L280 171.9 L284 163.3 L288 157.1 L292 153.3 L296 152.0 L300 153.3 L304 157.1 L308 163.3 L312 171.9 L316 182.5 L320 194.9 L324 208.8 L328 223.9 L332 239.7 L336 256.0 L340 272.3 L344 288.1 L348 303.2 L352 317.1 L356 329.5 L360 340.1 L364 348.7 L368 354.9 L372 358.7 L376 360.0 L380 358.7 L384 354.9 L388 348.7 L392 340.1 L396 329.5 L400 317.1 L404 303.2 L408 288.1 L412 272.3 L416 256.0%22 stroke=%22%23f0a944%22/%3E%3Cpath d=%22M96 256.0 L100 237.7 L104 220.0 L108 203.4 L112 188.5 L116 175.6 L120 165.3 L124 157.7 L128 153.3 L132 152.0 L136 154.0 L140 159.2 L144 167.3 L148 178.3 L152 191.6 L156 207.0 L160 223.9 L164 241.8 L168 260.1 L172 278.3 L176 295.8 L180 312.1 L184 326.6 L188 338.9 L192 348.7 L196 355.5 L200 359.3 L204 359.8 L208 357.1 L212 351.3 L216 342.5 L220 331.0 L224 317.1 L228 301.4 L232 284.2 L236 266.2 L240 247.8 L244 229.7 L248 212.5 L252 196.5 L256 182.5 L260 170.7 L264 161.6 L268 155.4 L272 152.3 L276 152.5 L280 155.9 L284 162.4 L288 171.9 L292 183.9 L296 198.2 L300 214.3 L304 231.7 L308 249.9 L312 268.2 L316 286.2 L320 303.2 L324 318.8 L328 332.4 L332 343.6 L336 352.1 L340 357.6 L344 359.9 L348 359.0 L352 354.9 L356 347.7 L360 337.7 L364 325.1 L368 310.3 L372 293.9 L376 276.3 L380 258.0 L384 239.7 L388 221.9 L392 205.2 L396 190.0 L400 176.9 L404 166.3 L408 158.4 L412 153.6 L416 152.0%22 stroke=%22%235fae9d%22 opacity=%22.88%22/%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><i class="dot" id="statusDot"></i></span>
+      <div><h1>Resonance Lab</h1><p>Frequency &amp; binaural beat generator</p></div>
     </div>
     <div class="transport">
       <select id="timerSelect" aria-label="Session timer">
@@ -115,12 +140,12 @@ select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid v
       </select>
       <span id="timerReadout" class="mono" hidden></span>
       <div class="vol">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--fg-dim)"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
-        <input id="masterVol" type="range" min="0" max="100" value="70">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--fg-dim)" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        <input id="masterVol" type="range" min="0" max="100" value="70" aria-label="Master volume">
         <span id="masterVolVal" class="mono">70%</span>
       </div>
-      <button id="playBtn" class="play-btn">
-        <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <button id="playBtn" class="play-btn" aria-pressed="false" title="Play or stop (Space)">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         <span id="playLabel">Play</span>
       </button>
     </div>
@@ -128,63 +153,64 @@ select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid v
 
   <main class="layout">
     <section class="browser">
-      <div class="tabs" id="tabs"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Session categories"></div>
       <p class="tab-note" id="tabNote"></p>
       <div class="cards" id="cards"></div>
     </section>
 
-    <aside class="module">
+    <aside class="module" id="module">
       <div class="panel now">
-        <h2 id="nowName">—</h2>
+        <h2 id="nowName">Resonance Lab</h2>
         <p id="nowDesc">Pick a session on the left, or fine-tune your own below.</p>
       </div>
 
       <div class="panel">
         <div class="scope-wrap">
-          <canvas id="scope"></canvas>
+          <canvas id="scope" role="img" aria-label="Live oscilloscope of the sound"></canvas>
           <div class="scope-readout">
             <span id="carrierReadout" class="mono">432.0 Hz</span>
             <span id="beatReadout" class="mono">10.0 Hz</span>
           </div>
-          <button id="thereminBtn" class="theremin-btn">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.5V4a1.5 1.5 0 0 1 3 0v6M12 10V2.5a1.5 1.5 0 0 1 3 0V10m-9 1V6a1.5 1.5 0 0 1 3 0v4m-3 .5V9.5a1.5 1.5 0 0 0-3 0c0 3 .5 5 2 7l1.5 2a4 4 0 0 1 .8 2.4V22h8v-2a5 5 0 0 1 1-3l1-1.5c.8-1.2 1.2-2.6 1.2-4V10"/></svg>
+          <button id="thereminBtn" class="theremin-btn" aria-pressed="false">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V4a1.5 1.5 0 0 1 3 0v6M12 10V2.5a1.5 1.5 0 0 1 3 0V10m-9 1V6a1.5 1.5 0 0 1 3 0v4m-3 .5V9.5a1.5 1.5 0 0 0-3 0c0 3 .5 5 2 7l1.5 2a4 4 0 0 1 .8 2.4V22h8v-2a5 5 0 0 1 1-3l1-1.5c.8-1.2 1.2-2.6 1.2-4V10"/></svg>
             Theremin
           </button>
-          <div class="theremin-hint" id="thereminHint" hidden>Drag across: ← → pitch · ↑ ↓ tone color</div>
+          <div class="theremin-hint" id="thereminHint" hidden>Drag across the scope: left and right change pitch, up and down change brightness</div>
         </div>
 
         <div class="control">
-          <div class="control-head"><label>Carrier tone</label><span class="val mono" id="carrierVal">432.0 Hz</span></div>
+          <div class="control-head"><label class="lbl" for="carrierSlider">Carrier tone</label><span class="val mono" id="carrierVal">432.0 Hz</span></div>
           <input id="carrierSlider" type="range" min="20" max="1000" step="0.1" value="432">
         </div>
 
         <div class="control">
-          <div class="control-head"><label>Waveform</label></div>
-          <div class="wave-row" id="waveRow"></div>
+          <div class="control-head"><span class="lbl" id="waveLbl">Waveform</span></div>
+          <div class="wave-row" id="waveRow" role="group" aria-labelledby="waveLbl"></div>
         </div>
 
-        <div class="control">
+        <div class="control" id="beatControl">
           <div class="control-head">
-            <label>Binaural beat <span class="tag" id="beatTag">Alpha</span>
-              <label class="switch"><input type="checkbox" id="binauralToggle" checked><span></span></label>
-            </label>
+            <span class="lbl"><label for="beatSlider">Binaural beat</label> <span class="tag" id="beatTag">Alpha</span>
+              <label class="switch"><input type="checkbox" id="binauralToggle" aria-label="Binaural beat on or off" checked><span></span></label>
+            </span>
             <span class="val mono" id="beatVal">10.0 Hz</span>
           </div>
           <input id="beatSlider" type="range" min="0.5" max="40" step="0.1" value="10">
           <div class="ears"><span>Left ear <b id="leftHz" class="mono"></b></span><span>Right ear <b id="rightHz" class="mono"></b></span></div>
+          <p class="fine" id="phonesNote">Use headphones. Each ear gets a slightly different tone, and the beat only forms when the two stay separate.</p>
         </div>
 
         <div class="control">
-          <div class="control-head"><label>Background noise</label><span class="val mono" id="noiseVolLabel">20%</span></div>
-          <div class="seg" id="noiseSeg"></div>
-          <input id="noiseVol" type="range" min="0" max="100" value="20" style="margin-top:8px;">
+          <div class="control-head"><span class="lbl" id="noiseLbl">Background noise</span><span class="val mono" id="noiseVolLabel">20%</span></div>
+          <div class="seg" id="noiseSeg" role="group" aria-labelledby="noiseLbl"></div>
+          <input id="noiseVol" type="range" min="0" max="100" value="20" aria-label="Noise volume">
         </div>
 
         <div class="control">
-          <div class="control-head"><label>Harmonic drone</label>
+          <div class="control-head"><label class="lbl" for="droneVol">Harmonic drone</label>
             <span style="display:flex;align-items:center;gap:10px;">
               <span class="val mono" id="droneVolLabel">30%</span>
-              <label class="switch"><input type="checkbox" id="droneToggle"><span></span></label>
+              <label class="switch"><input type="checkbox" id="droneToggle" aria-label="Harmonic drone on or off"><span></span></label>
             </span>
           </div>
           <input id="droneVol" type="range" min="0" max="100" value="30">
@@ -194,44 +220,51 @@ select{font:inherit;color:var(--fg);background:var(--panel-2);border:1px solid v
   </main>
 </div>
 
+<footer class="foot">
+  <p>For relaxation and focus. These tones are not medical treatment, and the healing claims attached to solfeggio frequencies are traditional beliefs without clinical proof. Keep the volume low and stop if anything feels uncomfortable. If you have epilepsy or a hearing condition, check with a doctor first.</p>
+  <p>Made by <a href="https://dev-portfolio-02.vercel.app/" target="_blank" rel="noopener">Hamza Nasir</a>. Press Space to play or stop.</p>
+</footer>
+<div class="sr" id="live" aria-live="polite"></div>
+
 <script>
 (function(){
 "use strict";
 
 const CATEGORIES = {
   study: { label:"Study & Focus", note:"Light-to-moderate beat frequencies tuned for reading, homework and deep work.", presets:[
-    {name:"Alpha Study Flow", carrier:220, beat:10, wave:"sine", binaural:true, desc:"Relaxed alertness for reading and comprehension — the most common study tune."},
+    {name:"Alpha Study Flow", carrier:220, beat:10, wave:"sine", binaural:true, desc:"Relaxed alertness for reading and comprehension. The most common study tune."},
     {name:"Beta Deep Work", carrier:300, beat:18, wave:"sine", binaural:true, desc:"Active, analytical focus for problem-solving and writing."},
-    {name:"40Hz Memory Boost", carrier:256, beat:40, wave:"sine", binaural:true, desc:"Gamma entrainment associated with memory and alertness."},
+    {name:"40Hz Memory Boost", carrier:256, beat:40, wave:"sine", binaural:true, desc:"Gamma beat often associated with memory and alertness."},
     {name:"432Hz Low Beta Study", carrier:432, beat:14, wave:"triangle", binaural:true, desc:"Natural tuning with a gentle beta drive for long sessions."},
   ]},
-  sleep: { label:"Sleep & Deep Rest", note:"Slow delta and theta beats for winding down and staying asleep.", presets:[
-    {name:"Delta Deep Sleep", carrier:136.1, beat:2, wave:"sine", binaural:true, desc:"Slow delta waves for deep, dreamless sleep — play low and let it fade."},
+  sleep: { label:"Sleep & Deep Rest", note:"Slow delta and theta beats for winding down. Use the timer so it fades out on its own.", presets:[
+    {name:"Delta Deep Sleep", carrier:136.1, beat:2, wave:"sine", binaural:true, desc:"Slow delta beat for deep rest. Play it low and let it fade."},
     {name:"Theta Sleep Onset", carrier:174, beat:6, wave:"sine", binaural:true, desc:"The drifting-off state between waking and sleep."},
     {name:"3Hz Night Wind-Down", carrier:110, beat:3, wave:"sine", binaural:true, desc:"Very slow delta pulse to settle a racing mind before bed."},
-    {name:"852Hz Calm Sleep", carrier:852, beat:4, wave:"triangle", binaural:true, desc:"A higher tone layered over deep delta for a softer night sound."},
+    {name:"852Hz Calm Sleep", carrier:852, beat:4, wave:"triangle", binaural:true, desc:"A higher tone layered over a slow delta beat for a softer night sound."},
   ]},
-  healing: { label:"Healing & Solfeggio", note:"The nine classic solfeggio tones, each tied to a traditional healing theme.", presets:[
-    {name:"174Hz Pain & Tension Relief", carrier:174, beat:6, wave:"sine", binaural:false, desc:"The lowest solfeggio tone, often used as a natural anesthetic for pain and tension."},
-    {name:"285Hz Tissue & Energy Repair", carrier:285, beat:6, wave:"sine", binaural:false, desc:"Associated with restoring tissue and energy fields."},
-    {name:"396Hz Liberating Fear & Guilt", carrier:396, beat:6, wave:"sine", binaural:false, desc:"Root-chakra tone for releasing guilt and fear."},
-    {name:"417Hz Facilitating Change", carrier:417, beat:6, wave:"sine", binaural:false, desc:"Said to clear negative patterns and ease transitions."},
-    {name:"528Hz Miracle Tone", carrier:528, beat:6, wave:"sine", binaural:false, desc:"The most popular healing frequency, linked to repair and transformation."},
+  healing: { label:"Solfeggio Tones", note:"The nine classic solfeggio tones and the themes tradition links to them. These are cultural associations, not proven medical effects.", presets:[
+    {name:"174Hz Calm & Release", carrier:174, beat:6, wave:"sine", binaural:false, desc:"The lowest solfeggio tone, traditionally linked to easing tension."},
+    {name:"285Hz Restoring Energy", carrier:285, beat:6, wave:"sine", binaural:false, desc:"Traditionally associated with renewal and restoring energy."},
+    {name:"396Hz Liberating Fear & Guilt", carrier:396, beat:6, wave:"sine", binaural:false, desc:"Root-chakra tone, traditionally linked to releasing guilt and fear."},
+    {name:"417Hz Facilitating Change", carrier:417, beat:6, wave:"sine", binaural:false, desc:"Said to ease transitions and clear old patterns."},
+    {name:"528Hz Miracle Tone", carrier:528, beat:6, wave:"sine", binaural:false, desc:"The best-known solfeggio tone, linked in folklore to transformation."},
     {name:"639Hz Relationships", carrier:639, beat:6, wave:"sine", binaural:false, desc:"Heart-centered tone for relationships and connection."},
-    {name:"741Hz Cleansing & Intuition", carrier:741, beat:6, wave:"sine", binaural:false, desc:"Used for detox, problem-solving and awakening intuition."},
+    {name:"741Hz Cleansing & Intuition", carrier:741, beat:6, wave:"sine", binaural:false, desc:"Traditionally used for clearing the mind and awakening intuition."},
     {name:"852Hz Spiritual Order", carrier:852, beat:6, wave:"sine", binaural:false, desc:"Associated with returning to spiritual order and inner strength."},
     {name:"963Hz Crown & Pure Light", carrier:963, beat:6, wave:"sine", binaural:false, desc:"The highest solfeggio tone, tied to crown-chakra meditation."},
   ]},
   meditation: { label:"Meditation & Energy", note:"Grounding and energy-work tones for sitting practice.", presets:[
     {name:"7.83Hz Schumann Resonance", carrier:136.1, beat:7.83, wave:"sine", binaural:true, desc:"Earth's natural electromagnetic frequency, popular for grounding meditation."},
-    {name:"Third Eye 963Hz", carrier:963, beat:4, wave:"sine", binaural:true, desc:"High solfeggio tone with deep theta for third-eye meditation."},
-    {name:"432Hz Chakra Balance", carrier:432, beat:7.83, wave:"sine", binaural:true, desc:"Natural tuning paired with Schumann resonance for whole-body balance."},
-    {name:"528Hz Heart Meditation", carrier:528, beat:6, wave:"triangle", binaural:true, desc:"Miracle tone with a theta drive for heart-centered meditation."},
+    {name:"Third Eye 963Hz", carrier:963, beat:4, wave:"sine", binaural:true, desc:"High solfeggio tone with a deep theta beat for third-eye meditation."},
+    {name:"432Hz Chakra Balance", carrier:432, beat:7.83, wave:"sine", binaural:true, desc:"Natural tuning paired with the Schumann frequency for whole-body balance."},
+    {name:"528Hz Heart Meditation", carrier:528, beat:6, wave:"triangle", binaural:true, desc:"Miracle tone with a theta beat for heart-centered meditation."},
   ]},
 };
 const WAVES = ["sine","triangle","sawtooth","square"];
 const NOISES = [["off","Off"],["white","White"],["pink","Pink"],["brown","Brown"]];
 const STORE_KEY = "resonance-lab-state-v1";
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
 
 function brainwave(beat){
   if(beat<4) return "Delta";
@@ -243,61 +276,89 @@ function brainwave(beat){
 
 class Engine{
   constructor(){
-    this.ctx=null; this.on=false;
+    this.ctx=null; this.on=false; this.suspendT=0; this.nbuf={};
     this.carrier=432; this.beat=10; this.binaural=true; this.wave="sine";
     this.masterVol=0.7; this.noiseType="off"; this.noiseVol=0.2; this.droneOn=false; this.droneVol=0.3;
     this.filterHz=20000;
   }
   ensure(){
     if(this.ctx) return;
+    try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
     const AC = window.AudioContext||window.webkitAudioContext;
-    this.ctx = new AC();
-    const c = this.ctx;
+    if(!AC) throw new Error("Web Audio is not supported in this browser.");
+    const c = this.ctx = new AC();
     this.master = c.createGain(); this.master.gain.value = 0;
-    this.analyser = c.createAnalyser(); this.analyser.fftSize = 1024; this.analyser.smoothingTimeConstant=.85;
+    this.limiter = c.createDynamicsCompressor();
+    this.limiter.threshold.value=-10; this.limiter.knee.value=6; this.limiter.ratio.value=8;
+    this.analyser = c.createAnalyser(); this.analyser.fftSize = 2048; this.analyser.smoothingTimeConstant = 0;
     this.filter = c.createBiquadFilter(); this.filter.type="lowpass"; this.filter.frequency.value=this.filterHz;
-    this.filter.connect(this.master); this.master.connect(this.analyser); this.analyser.connect(c.destination);
+    this.filter.connect(this.master); this.master.connect(this.limiter); this.limiter.connect(this.analyser); this.analyser.connect(c.destination);
 
     this.carrierGain = c.createGain(); this.carrierGain.gain.value=.6;
     this.oscL = c.createOscillator(); this.oscR = c.createOscillator();
     this.oscL.type=this.oscR.type=this.wave;
-    const panL=c.createStereoPanner?c.createStereoPanner():null, panR=c.createStereoPanner?c.createStereoPanner():null;
-    if(panL&&panR){panL.pan.value=-1;panR.pan.value=1;this.oscL.connect(panL);panL.connect(this.carrierGain);this.oscR.connect(panR);panR.connect(this.carrierGain);}
-    else {this.oscL.connect(this.carrierGain);this.oscR.connect(this.carrierGain);}
-    this.carrierGain.connect(this.filter);
+    const merger = c.createChannelMerger(2);
+    this.oscL.connect(merger,0,0); this.oscR.connect(merger,0,1);
+    merger.connect(this.carrierGain); this.carrierGain.connect(this.filter);
     this._freqs();
     this.oscL.start(); this.oscR.start();
   }
+  _ramp(param,v,sec){
+    const t=this.ctx.currentTime;
+    param.cancelScheduledValues(t); param.setValueAtTime(param.value,t); param.linearRampToValueAtTime(v,t+Math.max(.02,sec));
+  }
   _freqs(){
     if(!this.oscL) return;
-    const now=this.ctx.currentTime;
-    const half=this.binaural?this.beat/2:0;
-    this.oscL.frequency.setTargetAtTime(Math.max(10,this.carrier-half),now,.03);
-    this.oscR.frequency.setTargetAtTime(Math.max(10,this.carrier+half),now,.03);
+    const t=this.ctx.currentTime, h=this.binaural?this.beat/2:0;
+    this.oscL.frequency.setTargetAtTime(Math.max(10,this.carrier-h),t,.03);
+    this.oscR.frequency.setTargetAtTime(Math.max(10,this.carrier+h),t,.03);
+    if(this.d1){ this.d1.frequency.setTargetAtTime(this.carrier*1.5,t,.1); this.d2.frequency.setTargetAtTime(this.carrier*.5,t,.1); }
   }
   setCarrier(hz){this.carrier=hz;this._freqs();}
   setBeat(hz){this.beat=hz;this._freqs();}
   setBinaural(v){this.binaural=v;this._freqs();}
   setWave(w){this.wave=w;if(this.oscL){this.oscL.type=w;this.oscR.type=w;}}
   setFilter(hz){this.filterHz=hz;if(this.filter)this.filter.frequency.setTargetAtTime(hz,this.ctx.currentTime,.05);}
-  setMasterVol(v){this.masterVol=v;if(this.on&&this.master)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,.05);}
-  start(){this.ensure();if(this.ctx.state==="suspended")this.ctx.resume();this.master.gain.cancelScheduledValues(this.ctx.currentTime);this.master.gain.linearRampToValueAtTime(this.masterVol,this.ctx.currentTime+.15);this.on=true;}
-  stop(fadeSec){const f=fadeSec||.15;if(this.master&&this.ctx){this.master.gain.cancelScheduledValues(this.ctx.currentTime);this.master.gain.linearRampToValueAtTime(0,this.ctx.currentTime+f);}this.on=false;}
-  fadeTo(vol,sec){if(this.master&&this.ctx)this.master.gain.linearRampToValueAtTime(vol,this.ctx.currentTime+sec);}
+  setMasterVol(v){
+    this.masterVol=v;
+    if(this.on&&this.master){const t=this.ctx.currentTime,g=this.master.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(v,t,.05);}
+  }
+  start(){
+    this.ensure(); clearTimeout(this.suspendT);
+    if(this.ctx.state==="suspended") this.ctx.resume();
+    this._ramp(this.master.gain,this.masterVol,.15); this.on=true;
+  }
+  stop(sec){
+    const f=sec||.15;
+    if(this.master&&this.ctx){
+      this._ramp(this.master.gain,0,f);
+      clearTimeout(this.suspendT);
+      this.suspendT=setTimeout(()=>{ if(!this.on&&this.ctx.state==="running") this.ctx.suspend(); },f*1000+150);
+    }
+    this.on=false;
+  }
+  fadeTo(vol,sec){ if(this.master&&this.ctx) this._ramp(this.master.gain,vol,sec); }
 
-  setNoise(type){
-    this.noiseType=type;
-    if(!this.ctx) return;
-    if(this.noiseSrc){this.noiseGain.gain.setTargetAtTime(0,this.ctx.currentTime,.2);const src=this.noiseSrc,g=this.noiseGain;this.noiseSrc=null;this.noiseGain=null;setTimeout(()=>{try{src.stop();}catch(e){}},400);}
-    if(type==="off") return;
+  _noiseBuf(type){
+    if(this.nbuf[type]) return this.nbuf[type];
     const c=this.ctx, size=c.sampleRate*2, buf=c.createBuffer(1,size,c.sampleRate), d=buf.getChannelData(0);
     if(type==="white"){for(let i=0;i<size;i++)d[i]=(Math.random()*2-1)*.5;}
     else if(type==="pink"){let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<size;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.96900*b2+w*.1538520;b3=.86650*b3+w*.3104856;b4=.55000*b4+w*.5329522;b5=-.7616*b5-w*.0168980;const o=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926;d[i]=o*.08;}}
     else {let last=0;for(let i=0;i<size;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2;}}
-    const src=c.createBufferSource(); src.buffer=buf; src.loop=true;
-    const g=c.createGain(); g.gain.value=0;
-    src.connect(g); g.connect(this.master);
-    src.start();
+    return this.nbuf[type]=buf;
+  }
+  setNoise(type){
+    this.noiseType=type;
+    if(!this.ctx) return;
+    if(this.noiseSrc){
+      const src=this.noiseSrc,g=this.noiseGain; this.noiseSrc=null; this.noiseGain=null;
+      g.gain.setTargetAtTime(0,this.ctx.currentTime,.15);
+      setTimeout(()=>{try{src.stop();src.disconnect();g.disconnect();}catch(e){}},700);
+    }
+    if(type==="off") return;
+    const c=this.ctx, src=c.createBufferSource(), g=c.createGain();
+    src.buffer=this._noiseBuf(type); src.loop=true; g.gain.value=0;
+    src.connect(g); g.connect(this.master); src.start();
     g.gain.linearRampToValueAtTime(this.noiseVol*.5,c.currentTime+1);
     this.noiseSrc=src; this.noiseGain=g;
   }
@@ -306,45 +367,54 @@ class Engine{
   setDrone(on){
     this.droneOn=on;
     if(!this.ctx) return;
+    const c=this.ctx;
     if(on){
       if(this.droneGain) return;
-      const c=this.ctx, now=c.currentTime;
-      this.droneGain=c.createGain(); this.droneGain.gain.value=0; this.droneGain.gain.linearRampToValueAtTime(this.droneVol*.3,now+1.5);
+      this.droneGain=c.createGain(); this.droneGain.gain.value=0;
+      this.droneGain.gain.linearRampToValueAtTime(this.droneVol*.3,c.currentTime+1.5);
       this.d1=c.createOscillator(); this.d2=c.createOscillator();
       this.d1.type=this.d2.type="sine";
       this.d1.frequency.value=this.carrier*1.5; this.d2.frequency.value=this.carrier*.5;
       this.d1.connect(this.droneGain); this.d2.connect(this.droneGain); this.droneGain.connect(this.master);
       this.d1.start(); this.d2.start();
     } else if(this.droneGain){
-      const g=this.droneGain, o1=this.d1, o2=this.d2, now=this.ctx.currentTime;
-      g.gain.linearRampToValueAtTime(0,now+1);
+      const g=this.droneGain,o1=this.d1,o2=this.d2;
       this.droneGain=this.d1=this.d2=null;
-      setTimeout(()=>{try{o1.stop();o2.stop();}catch(e){}},1100);
+      this._ramp(g.gain,0,1);
+      setTimeout(()=>{try{o1.stop();o2.stop();g.disconnect();}catch(e){}},1100);
     }
   }
-  setDroneVol(v){this.droneVol=v;if(this.droneGain)this.droneGain.gain.setTargetAtTime(v*.3,this.ctx.currentTime,.1);
-    if(this.d1){this.d1.frequency.setTargetAtTime(this.carrier*1.5,this.ctx.currentTime,.1);this.d2.frequency.setTargetAtTime(this.carrier*.5,this.ctx.currentTime,.1);}}
+  setDroneVol(v){this.droneVol=v;if(this.droneGain)this.droneGain.gain.setTargetAtTime(v*.3,this.ctx.currentTime,.1);}
 }
 
 const eng = new Engine();
+if(/[?&]debug/.test(location.search)) window.__rl = eng;
 
 let activeTab="study", activePreset=null, thereminOn=false, timerInterval=null, timerEnd=null;
+
+function sane(s){
+  const d=CATEGORIES.study.presets[0];
+  s=s||{};
+  return {
+    carrier:clamp(+s.carrier||d.carrier,20,1000), beat:clamp(+s.beat||d.beat,.5,40),
+    wave:WAVES.includes(s.wave)?s.wave:"sine", binaural:s.binaural!==false,
+    masterVol:clamp(s.masterVol==null?.7:+s.masterVol,0,1),
+    noiseType:NOISES.some(n=>n[0]===s.noiseType)?s.noiseType:"off", noiseVol:clamp(s.noiseVol==null?.2:+s.noiseVol,0,1),
+    droneOn:!!s.droneOn, droneVol:clamp(s.droneVol==null?.3:+s.droneVol,0,1),
+    name:typeof s.name==="string"?s.name:d.name, desc:typeof s.desc==="string"?s.desc:d.desc,
+    tab:CATEGORIES[s.tab]?s.tab:"study"
+  };
+}
 function loadState(){
-  try{
-    const s=JSON.parse(localStorage.getItem(STORE_KEY));
-    if(!s) throw 0;
-    return s;
-  }catch(e){
-    const d=CATEGORIES.study.presets[0];
-    return {carrier:d.carrier,beat:d.beat,wave:d.wave,binaural:d.binaural,masterVol:.7,noiseType:"off",noiseVol:.2,droneOn:false,droneVol:.3,name:d.name,desc:d.desc,tab:"study"};
-  }
+  try{ const s=JSON.parse(localStorage.getItem(STORE_KEY)); if(!s) throw 0; return sane(s); }
+  catch(e){ const d=CATEGORIES.study.presets[0]; return sane({carrier:d.carrier,beat:d.beat,wave:d.wave,binaural:d.binaural,name:d.name,desc:d.desc,tab:"study"}); }
 }
 function saveState(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
       carrier:eng.carrier, beat:eng.beat, wave:eng.wave, binaural:eng.binaural,
       masterVol:eng.masterVol, noiseType:eng.noiseType, noiseVol:eng.noiseVol,
-      droneOn:eng.droneOn, droneVol:eng.droneVol, name:activePreset?activePreset.name:"Custom",
+      droneOn:eng.droneOn, droneVol:eng.droneVol, name:activePreset?activePreset.name:"Custom tone",
       desc:activePreset?activePreset.desc:"Your own fine-tuned frequencies.", tab:activeTab
     }));
   }catch(e){}
@@ -355,54 +425,65 @@ const tabsEl=$("tabs"), cardsEl=$("cards"), tabNoteEl=$("tabNote");
 const waveRowEl=$("waveRow"), noiseSegEl=$("noiseSeg");
 const playBtn=$("playBtn"), playIcon=$("playIcon"), playLabel=$("playLabel"), statusDot=$("statusDot");
 const carrierSlider=$("carrierSlider"), carrierVal=$("carrierVal"), carrierReadout=$("carrierReadout");
-const beatSlider=$("beatSlider"), beatVal=$("beatVal"), beatReadout=$("beatReadout"), beatTag=$("beatTag");
+const beatSlider=$("beatSlider"), beatVal=$("beatVal"), beatReadout=$("beatReadout"), beatTag=$("beatTag"), beatControl=$("beatControl"), phonesNote=$("phonesNote");
 const binauralToggle=$("binauralToggle"), leftHz=$("leftHz"), rightHz=$("rightHz");
 const noiseVol=$("noiseVol"), noiseVolLabel=$("noiseVolLabel");
 const droneToggle=$("droneToggle"), droneVol=$("droneVol"), droneVolLabel=$("droneVolLabel");
 const masterVol=$("masterVol"), masterVolVal=$("masterVolVal");
-const nowName=$("nowName"), nowDesc=$("nowDesc");
-const thereminBtn=$("thereminBtn"), thereminHint=$("thereminHint");
+const nowName=$("nowName"), nowDesc=$("nowDesc"), liveEl=$("live");
+const thereminBtn=$("thereminBtn"), thereminHint=$("thereminHint"), moduleEl=$("module");
 const timerSelect=$("timerSelect"), timerReadout=$("timerReadout");
+
+function fill(el){ const mn=+el.min, mx=+el.max; el.style.setProperty("--fill",((+el.value-mn)/(mx-mn)*100)+"%"); }
 
 function renderTabs(){
   tabsEl.innerHTML = Object.keys(CATEGORIES).map(key=>
-    `<button data-tab="${key}" class="${key===activeTab?'active':''}">${CATEGORIES[key].label}</button>`
+    `<button data-tab="${key}" aria-pressed="${key===activeTab}" class="${key===activeTab?'active':''}">${CATEGORIES[key].label}</button>`
   ).join("");
 }
 function renderCards(){
   const cat = CATEGORIES[activeTab];
   tabNoteEl.textContent = cat.note;
   cardsEl.innerHTML = cat.presets.map((p,i)=>{
-    const isActive = activePreset===p;
-    return `<button class="card${isActive?' active':''}" data-tab="${activeTab}" data-idx="${i}">
+    const on = activePreset===p;
+    return `<button class="card${on?' active':''}" aria-pressed="${on}" data-tab="${activeTab}" data-idx="${i}">
       <div class="top"><span class="name">${p.name}</span><span class="hz mono">${p.carrier}Hz</span></div>
       <p class="desc">${p.desc}</p>
     </button>`;
   }).join("");
 }
 function renderWaveRow(){
-  waveRowEl.innerHTML = WAVES.map(w=>`<button data-wave="${w}" class="${w===eng.wave?'active':''}">${w[0].toUpperCase()+w.slice(1)}</button>`).join("");
+  waveRowEl.innerHTML = WAVES.map(w=>`<button data-wave="${w}" aria-pressed="${w===eng.wave}" class="${w===eng.wave?'active':''}">${w[0].toUpperCase()+w.slice(1)}</button>`).join("");
 }
 function renderNoiseSeg(){
-  noiseSegEl.innerHTML = NOISES.map(([v,l])=>`<button data-noise="${v}" class="${v===eng.noiseType?'active':''}">${l}</button>`).join("");
+  noiseSegEl.innerHTML = NOISES.map(([v,l])=>`<button data-noise="${v}" aria-pressed="${v===eng.noiseType}" class="${v===eng.noiseType?'active':''}">${l}</button>`).join("");
 }
 
 function applyToEngine(s){
   eng.carrier=s.carrier; eng.beat=s.beat; eng.binaural=s.binaural!==false; eng.wave=s.wave||"sine";
-  eng.masterVol=s.masterVol??eng.masterVol; eng.noiseType=s.noiseType??eng.noiseType; eng.noiseVol=s.noiseVol??eng.noiseVol;
-  eng.droneVol=s.droneVol??eng.droneVol;
-  if(eng.ctx){eng.setWave(eng.wave);eng._freqs();}
+  if(s.masterVol!=null) eng.masterVol=s.masterVol;
+  if(s.noiseType!=null) eng.noiseType=s.noiseType;
+  if(s.noiseVol!=null) eng.noiseVol=s.noiseVol;
+  if(s.droneVol!=null) eng.droneVol=s.droneVol;
+  if(s.droneOn!=null) eng.droneOn=!!s.droneOn;
+  if(eng.ctx){ eng.setWave(eng.wave); eng._freqs(); if(s.droneOn!=null) eng.setDrone(eng.droneOn); }
 }
 function syncControls(){
-  carrierSlider.value=eng.carrier; carrierVal.textContent=eng.carrier.toFixed(1)+" Hz"; carrierReadout.textContent=eng.carrier.toFixed(1)+" Hz";
-  beatSlider.value=eng.beat; beatVal.textContent=eng.beat.toFixed(1)+" Hz"; beatReadout.textContent=eng.beat.toFixed(1)+" Hz"; beatTag.textContent=brainwave(eng.beat);
-  binauralToggle.checked=eng.binaural;
   const half=eng.binaural?eng.beat/2:0;
+  carrierSlider.value=eng.carrier; carrierVal.textContent=eng.carrier.toFixed(1)+" Hz"; carrierReadout.textContent=eng.carrier.toFixed(1)+" Hz";
+  beatSlider.value=eng.beat; beatVal.textContent=eng.beat.toFixed(1)+" Hz"; beatReadout.textContent=eng.binaural?eng.beat.toFixed(1)+" Hz":"no beat"; beatTag.textContent=brainwave(eng.beat);
+  binauralToggle.checked=eng.binaural; beatSlider.disabled=!eng.binaural; beatControl.classList.toggle("off",!eng.binaural); phonesNote.hidden=!eng.binaural;
   leftHz.textContent=(eng.carrier-half).toFixed(1)+" Hz"; rightHz.textContent=(eng.carrier+half).toFixed(1)+" Hz";
   masterVol.value=Math.round(eng.masterVol*100); masterVolVal.textContent=Math.round(eng.masterVol*100)+"%";
   noiseVol.value=Math.round(eng.noiseVol*100); noiseVolLabel.textContent=Math.round(eng.noiseVol*100)+"%";
   droneVol.value=Math.round(eng.droneVol*100); droneVolLabel.textContent=Math.round(eng.droneVol*100)+"%";
+  droneToggle.checked=eng.droneOn;
+  [carrierSlider,beatSlider,masterVol,noiseVol,droneVol].forEach(fill);
   renderWaveRow(); renderNoiseSeg();
+}
+function markCustom(){
+  if(activePreset){ activePreset=null; renderCards(); }
+  nowName.textContent="Custom tone"; nowDesc.textContent="Your own fine-tuned frequencies.";
 }
 function loadPreset(tabKey,idx,autoplay){
   const p = CATEGORIES[tabKey].presets[idx];
@@ -414,110 +495,127 @@ function loadPreset(tabKey,idx,autoplay){
 }
 
 function setPlaying(on){
-  if(on){ eng.start(); eng.setNoise(eng.noiseType); if(eng.droneOn) eng.setDrone(true);
-    playBtn.classList.add("on"); playLabel.textContent="Stop";
-    playIcon.innerHTML='<path d="M6 6h12v12H6z"/>';
-    statusDot.style.background="var(--led)"; statusDot.style.boxShadow="0 0 8px var(--led)";
-  } else { eng.stop(.4);
-    playBtn.classList.remove("on"); playLabel.textContent="Play";
-    playIcon.innerHTML='<path d="M8 5v14l11-7z"/>';
-    statusDot.style.background="var(--fg-dim)"; statusDot.style.boxShadow="none";
-    clearTimer();
+  if(on){
+    try{ eng.start(); eng.setNoise(eng.noiseType); if(eng.droneOn) eng.setDrone(true); }
+    catch(e){ nowDesc.textContent=e.message||"Could not start audio."; return; }
+    playBtn.classList.add("on"); playBtn.setAttribute("aria-pressed","true"); playLabel.textContent="Stop";
+    playIcon.innerHTML='<path d="M6 6h12v12H6z"/>'; statusDot.classList.add("live");
+    if(+timerSelect.value) startTimer();
+    kick(); liveEl.textContent="Playing";
+  } else {
+    eng.stop(.4);
+    playBtn.classList.remove("on"); playBtn.setAttribute("aria-pressed","false"); playLabel.textContent="Play";
+    playIcon.innerHTML='<path d="M8 5v14l11-7z"/>'; statusDot.classList.remove("live");
+    clearTimer(); liveEl.textContent="Stopped";
+    setTimeout(draw,500);
   }
 }
 playBtn.addEventListener("click",()=>setPlaying(!eng.on));
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space" && !e.repeat && !/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName)){ e.preventDefault(); setPlaying(!eng.on); }
+});
 
 tabsEl.addEventListener("click",e=>{
-  const b=e.target.closest("button[data-tab]"); if(!b||b.parentElement!==tabsEl) return;
-  activeTab=b.dataset.tab; activePreset=null; renderTabs(); renderCards();
+  const b=e.target.closest("button[data-tab]"); if(!b) return;
+  activeTab=b.dataset.tab; renderTabs(); renderCards(); saveState();
 });
 cardsEl.addEventListener("click",e=>{
   const b=e.target.closest(".card"); if(!b) return;
   loadPreset(b.dataset.tab, +b.dataset.idx, true);
 });
 
-carrierSlider.addEventListener("input",e=>{activePreset=null; eng.setCarrier(parseFloat(e.target.value)); nowName.textContent="Custom tone"; nowDesc.textContent="Your own fine-tuned frequencies."; syncControls(); renderCards(); saveState();});
-beatSlider.addEventListener("input",e=>{activePreset=null; eng.setBeat(parseFloat(e.target.value)); syncControls(); saveState();});
-binauralToggle.addEventListener("change",e=>{eng.setBinaural(e.target.checked); syncControls(); saveState();});
-waveRowEl.addEventListener("click",e=>{const b=e.target.closest("button[data-wave]"); if(!b) return; eng.setWave(b.dataset.wave); renderWaveRow(); saveState();});
+carrierSlider.addEventListener("input",e=>{markCustom(); eng.setCarrier(parseFloat(e.target.value)); syncControls(); saveState();});
+beatSlider.addEventListener("input",e=>{markCustom(); eng.setBeat(parseFloat(e.target.value)); syncControls(); saveState();});
+binauralToggle.addEventListener("change",e=>{markCustom(); eng.setBinaural(e.target.checked); syncControls(); saveState();});
+waveRowEl.addEventListener("click",e=>{const b=e.target.closest("button[data-wave]"); if(!b) return; markCustom(); eng.setWave(b.dataset.wave); renderWaveRow(); saveState();});
 noiseSegEl.addEventListener("click",e=>{const b=e.target.closest("button[data-noise]"); if(!b) return; eng.setNoise(b.dataset.noise); renderNoiseSeg(); saveState();});
-noiseVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setNoiseVol(v); noiseVolLabel.textContent=e.target.value+"%"; saveState();});
+noiseVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setNoiseVol(v); noiseVolLabel.textContent=e.target.value+"%"; fill(e.target); saveState();});
 droneToggle.addEventListener("change",e=>{eng.setDrone(e.target.checked); saveState();});
-droneVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setDroneVol(v); droneVolLabel.textContent=e.target.value+"%"; saveState();});
-masterVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setMasterVol(v); masterVolVal.textContent=e.target.value+"%"; saveState();});
+droneVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setDroneVol(v); droneVolLabel.textContent=e.target.value+"%"; fill(e.target); saveState();});
+masterVol.addEventListener("input",e=>{const v=+e.target.value/100; eng.setMasterVol(v); masterVolVal.textContent=e.target.value+"%"; fill(e.target); saveState();});
 
-const scope=$("scope"); const sctx=scope.getContext("2d"); let sw,sh;
-function resizeScope(){ sw=scope.width=scope.clientWidth; sh=scope.height=scope.clientHeight; }
-window.addEventListener("resize",resizeScope);
+/* ---- oscilloscope: sized once, drawn only while playing and visible ---- */
+const scope=$("scope"), sctx=scope.getContext("2d");
+let W=0,H=0,raf=0,buf=null,col={bg:"#1d2928",line:"#5fae9d"};
+function readColors(){ const cs=getComputedStyle(document.documentElement); col.bg=cs.getPropertyValue("--panel-2").trim()||col.bg; col.line=cs.getPropertyValue("--accent2").trim()||col.line; }
+function resizeScope(){
+  const r=scope.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  W=r.width; H=r.height; scope.width=Math.round(W*dpr); scope.height=Math.round(H*dpr); sctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function draw(){
+  raf=0;
+  if(!W) resizeScope();
+  sctx.fillStyle=col.bg; sctx.fillRect(0,0,W,H);
+  if(eng.analyser && eng.on){
+    if(!buf) buf=new Uint8Array(eng.analyser.fftSize);
+    eng.analyser.getByteTimeDomainData(buf);
+    let s=0; for(let i=1;i<buf.length/2;i++){ if(buf[i-1]<128 && buf[i]>=128){ s=i; break; } }
+    const n=1024; sctx.lineWidth=2; sctx.strokeStyle=col.line; sctx.lineJoin="round"; sctx.beginPath();
+    for(let i=0;i<n;i++){ const x=i*W/(n-1), y=H/2-((buf[s+i]-128)/128)*H*.42; i?sctx.lineTo(x,y):sctx.moveTo(x,y); }
+    sctx.stroke();
+    if(!document.hidden) raf=requestAnimationFrame(draw);
+  } else {
+    sctx.strokeStyle="rgba(128,128,128,.35)"; sctx.lineWidth=1; sctx.beginPath(); sctx.moveTo(0,H/2); sctx.lineTo(W,H/2); sctx.stroke();
+  }
+}
+function kick(){ if(!raf) raf=requestAnimationFrame(draw); }
+new ResizeObserver(()=>{ resizeScope(); draw(); }).observe(scope);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && eng.on) kick(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ readColors(); draw(); });
 
+/* ---- theremin: pointer events so touch drags don't scroll the page ---- */
 thereminBtn.addEventListener("click",()=>{
   thereminOn=!thereminOn;
-  thereminBtn.classList.toggle("active",thereminOn);
+  thereminBtn.classList.toggle("active",thereminOn); thereminBtn.setAttribute("aria-pressed",thereminOn);
+  moduleEl.classList.toggle("thereminOn",thereminOn);
   thereminHint.hidden=!thereminOn;
   if(thereminOn && !eng.on) setPlaying(true);
   if(!thereminOn) eng.setFilter(20000);
 });
-function pointerXY(e){
+let dragging=false;
+function thereminMove(e){
   const r=scope.getBoundingClientRect();
-  const t=e.touches&&e.touches[0];
-  return {x:(t?t.clientX:e.clientX)-r.left, y:(t?t.clientY:e.clientY)-r.top, w:r.width, h:r.height};
+  const nx=clamp((e.clientX-r.left)/r.width,0,1), ny=clamp(1-(e.clientY-r.top)/r.height,0,1);
+  eng.setCarrier(50+nx*nx*950); eng.setFilter(100+ny*ny*4900); syncControls();
 }
-function handlePointer(e){
+scope.addEventListener("pointerdown",e=>{
   if(!thereminOn) return;
-  const {x,y,w,h}=pointerXY(e);
-  if(x<0||x>w||y<0||y>h) return;
-  const nx=Math.max(0,Math.min(1,x/w)), ny=Math.max(0,Math.min(1,1-y/h));
-  eng.setCarrier(50+nx*nx*950); eng.setFilter(100+ny*ny*4900);
-  carrierSlider.value=eng.carrier; syncControls();
-}
-scope.addEventListener("mousemove",handlePointer);
-scope.addEventListener("touchmove",handlePointer,{passive:true});
+  dragging=true; scope.setPointerCapture(e.pointerId); thereminHint.hidden=true; markCustom(); thereminMove(e);
+});
+scope.addEventListener("pointermove",e=>{ if(dragging) thereminMove(e); });
+["pointerup","pointercancel"].forEach(t=>scope.addEventListener(t,()=>{ if(dragging){ dragging=false; saveState(); } }));
 
-function drawScope(){
-  resizeScope();
-  const cs = getComputedStyle(document.body);
-  sctx.fillStyle = cs.getPropertyValue("--panel-2") || "#1d2928";
-  sctx.fillRect(0,0,sw,sh);
-  const accent = cs.getPropertyValue("--accent2") || "#5fae9d";
-  if(eng.analyser && eng.on){
-    const len=eng.analyser.frequencyBinCount, data=new Uint8Array(len);
-    eng.analyser.getByteTimeDomainData(data);
-    sctx.lineWidth=2; sctx.strokeStyle=accent.trim(); sctx.beginPath();
-    const slice=sw/len; let x=0;
-    for(let i=0;i<len;i++){const v=data[i]/128, y=v*sh/2; i===0?sctx.moveTo(x,y):sctx.lineTo(x,y); x+=slice;}
-    sctx.stroke();
-  } else {
-    sctx.strokeStyle="rgba(128,128,128,.3)"; sctx.lineWidth=1; sctx.beginPath();
-    sctx.moveTo(0,sh/2); sctx.lineTo(sw,sh/2); sctx.stroke();
-  }
-  requestAnimationFrame(drawScope);
-}
-
-function clearTimer(){ if(timerInterval){clearInterval(timerInterval);timerInterval=null;} timerReadout.hidden=true; timerSelect.value="0"; timerEnd=null; }
+/* ---- sleep timer: arms when chosen, counts down while playing, fades the last 20 s ---- */
 function fmt(ms){ const s=Math.max(0,Math.round(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-timerSelect.addEventListener("change",e=>{
-  const mins=+e.target.value;
-  if(timerInterval) clearInterval(timerInterval);
-  if(!mins){ timerReadout.hidden=true; return; }
-  timerEnd=Date.now()+mins*60000;
-  timerReadout.hidden=false;
+function stopTimerLoop(){ if(timerInterval){clearInterval(timerInterval);timerInterval=null;} }
+function clearTimer(){ stopTimerLoop(); timerReadout.hidden=true; timerSelect.value="0"; timerEnd=null; }
+function startTimer(){
+  const mins=+timerSelect.value; if(!mins) return;
+  stopTimerLoop(); timerEnd=Date.now()+mins*60000; timerReadout.hidden=false;
   let faded=false;
-  timerInterval=setInterval(()=>{
+  const tick=()=>{
     const left=timerEnd-Date.now();
-    if(left<=0){ clearInterval(timerInterval); timerInterval=null; setPlaying(false); timerReadout.hidden=true; timerSelect.value="0"; return; }
+    if(left<=0){ setPlaying(false); return; }
     timerReadout.textContent=fmt(left);
-    if(left<=20000 && !faded && eng.on){ faded=true; eng.fadeTo(0,20); }
-  },1000);
+    if(left<=20000 && !faded && eng.on){ faded=true; eng.fadeTo(0,left/1000); }
+  };
+  tick(); timerInterval=setInterval(tick,1000);
+}
+timerSelect.addEventListener("change",()=>{
+  if(!+timerSelect.value){ stopTimerLoop(); timerReadout.hidden=true; return; }
+  if(eng.on) startTimer(); else { timerReadout.hidden=false; timerReadout.textContent="starts on play"; }
 });
 
 (function init(){
   const saved=loadState();
-  activeTab = CATEGORIES[saved.tab]?saved.tab:"study";
+  activeTab=saved.tab;
   applyToEngine(saved);
-  nowName.textContent=saved.name||"Custom tone";
-  nowDesc.textContent=saved.desc||"Your own fine-tuned frequencies.";
+  CATEGORIES[activeTab].presets.forEach(p=>{
+    if(p.name===saved.name && p.carrier===saved.carrier && p.beat===saved.beat && p.wave===saved.wave) activePreset=p;
+  });
+  nowName.textContent=saved.name; nowDesc.textContent=saved.desc;
   renderTabs(); renderCards(); syncControls();
-  drawScope();
+  readColors(); resizeScope(); draw();
 })();
 })();
 </script>
